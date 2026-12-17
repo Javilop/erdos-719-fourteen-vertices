@@ -1,0 +1,473 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The Erdős–Sauer bound through fourteen vertices in rank three},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-fourteen-vertices}{\texttt{github.com/Javilop/erdos-719-fourteen-vertices}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\markref}[1]{\textbf{\color{sea}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Rank three through fourteen vertices}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pt}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\contact}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\cc}{\operatorname{cov}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\mnu}{\operatorname{match}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ks}{K_4^{(3)}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+The Erdős–Sauer bound through\\ fourteen vertices in rank three\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the decomposition bound of Erdős and Sauer for every
+three-uniform hypergraph on at most fourteen vertices. We first
+establish a covering inequality for arbitrary four-set families
+of packing number at most twenty. A count of missing triples then
+leaves one case on fourteen vertices. We show that this case has
+too many triples lying in tetrahedra for its packing number.
+
+\sect{1}{Statements}
+A tetrahedron is a copy of $\ks$. Write $\ex_3(n)$ for the
+largest number of edges in a tetrahedron-free triple system on
+$n$ points. All families in this paper are finite and simple.
+
+\heading{Theorem 1}
+For $n\le14$, the edges of every three-uniform hypergraph on $n$
+vertices can be partitioned into at most $\ex_3(n)$ parts, each a
+tetrahedron or a single edge.
+
+A face of a $k$-set is a $(k-1)$-subset. Two members \emph{touch}
+if they share a face, so each touches itself. For a family $\F$ of
+$k$-sets let $\nu(\F)$ be the largest size of a packing, a subfamily
+whose distinct members do not touch. Let $\tau(\F)$ be the fewest
+faces covering $\F$ by inclusion.
+
+\heading{Theorem 2}
+For any family $\F$ of four-sets,
+$\nu(\F)\le20$ implies $\tau(\F)\le3\nu(\F)$.
+
+This is the factor in the conjecture of Aharoni and
+Zerbib~\cite{az}. The theorem extends the packing limit of
+nineteen in~\cite{nine}. By the ordered link reduction, it also
+implies the Erdős–Sauer decomposition bound in every rank $r\ge3$
+if at most twenty edge-disjoint $(r+1)$-simplices can be packed.
+We give the deduction in Section 9.
+
+\heading{Materials}
+The article and the finite checks are available at
+\begin{center}\repo.\end{center}
+\newpage
+\sect{2}{Necessary conditions for a failure}
+We prove Theorem 2 first. We will also use this section at packing
+number twenty-one, when all smaller packing numbers have been settled.
+Suppose
+\[
+  \nu(\F)=m,\qquad \tau(\F)>3m,\qquad m\in\{20,21\},
+\]
+and suppose every subfamily with smaller packing number satisfies
+the covering bound. By~\cite[Theorem 2]{nine} this suffices for
+the first case. Take as points precisely the union of $\F$, of size
+$n$. At a point $v$ write
+\[
+ L_v=\{A\colon v\notin A,\ A\cup\{v\}\in\F\},\qquad
+ p_v=\nu(L_v),\qquad t_v=\tau(L_v).
+\]
+For every maximum packing $P$ of $L_v$,
+\begin{equation}
+ t_v\ge\tau(L_v\ol P)\ge2p_v+1,\qquad p_v\ge10 .
+ \label{eq:link}
+\end{equation}
+Indeed, use the $p_v$ triples of $P$ as faces and add $v$ to
+the pairs covering $L_v\ol P$. All remaining members avoid $v$
+and contain no member of $P$. They have packing number at most
+$m-p_v$ since their packings combine with $P$ lifted by $v$.
+As $p_v>0$, we may cover them with at most $3(m-p_v)$
+triples. This gives the first two inequalities by the link
+argument of Davis and contributors~\cite{dav}. For the last, apply
+the ordinary pair-cover bound for triples of packing number at most
+nine~\cite[Theorem 1]{nine} to $L_v$.
+
+A cut of the points of $L_v$ covers its triples by the pairs internal
+to the two sides. With at most ten points this would cost at most
+twenty, by balancing the sides. Thus $n\ge12$.
+
+\heading{Sum of the link prices}
+For any maximum packing let $b$ count its members having at least
+three private replacements through a common face. A private replacement
+touches just that member of the packing. The counting inequalities
+of~\cite[Sections 5--6]{eight}, also recorded in~\cite[Section 6]{nine},
+give
+\begin{equation}
+ 3b\le m-1,\qquad \sum_v t_v\le14m-1+(n-10)b .
+ \label{eq:bill}
+\end{equation}
+These inequalities use only maximal size of the packing and
+$\tau(\F)>3m$. In both cases $b\le6$. For $m=20$ we get
+$21n\le279+6(n-10)$, hence $n\le14$.
+\newpage
+\sect{3}{Reductions in a link after deletion}
+Fix $v$ and abbreviate $L=L_v$, $p=p_v$, $k=p-9$. At an active
+point $u$ of $L$ consider the graph $G$ of pairs $xy$ with
+$uxy\in L$, on its $q$ active vertices. We write a string of
+distinct letters for their set. A \emph{reduction} of size $j$
+in a graph is a nonempty matching of $j$ edges and at most $j$
+vertices meeting all other edges incident to the matching.
+
+\heading{Lemma 3}
+The graph $G$ has no reduction. If $J$ is an inclusion-maximal
+matching in $G$ of size $h\ge k-1$ and $G\ol J$ has a vertex
+cover of size at most $h+2$, then $G\ol J$ has no reduction of
+size at least $k$. For $k=1$ the minimum degree of $G$ is at
+least three.
+
+\begin{proof}
+A reduction of size $j$ in $G$ gives $j$ packed four-sets
+$uvxy$. Cover all their contacts by $uxy,vxy$ for each matched
+pair $xy$ and $uvz$ for each covering vertex $z$. This costs at
+most $3j$ and the remaining packing number is at most $m-j$,
+a contradiction. This is the two-point reduction of~\cite{ex}.
+
+Lift $J$ to $h$ triples through $u$. If these do not extend to
+a maximum packing in $L$, the triples touching none of them have
+packing number at most $p-h-1\le9$. We can cover all of $L$
+using the $h$ matched pairs, $u$ paired with the covering vertices,
+and an ordinary cover of the rest, for a total of at most
+\[
+ h+(h+2)+2(p-h-1)=2p .
+\]
+This violates~\eqref{eq:link}. So take a maximum packing $P$ containing
+the lifts. Maximality of $J$ makes the graph at $u$ in $L\ol P$
+exactly $G\ol J$. A reduction there of size $j\ge k$ lifts to $j$
+triples. Their contacts cost at most $2j$ pairs by the same argument.
+The rest has packing number at most $p-j\le9$, again contradicting
+\eqref{eq:link}.
+
+Finally, an edge at a leaf gives a reduction of size one. For
+$p=10$ every single triple extends to a maximum, since otherwise
+its three pairs and at most $2\cdot8$ more cover $L$. If a vertex
+has degree two, delete an incident edge this way. The other edge
+remains, since the deleted edges form a matching. This gives
+a size-one reduction in the link of $L\ol P$, already excluded
+by the same $p-j\le9$ argument.
+\end{proof}
+\newpage
+\sect{4}{A finite table for graph links}
+Write $g=|E(G)|$. We will only need $q\le12$.
+There are at least five active points. Indeed the minimum degree
+is at least two by Lemma 3. A triangle has a reduction of size one.
+On four vertices minimum degree two gives a perfect matching,
+and the edges off the matching are covered by the endpoints
+of either one of its two edges.
+
+\heading{Lemma 4}
+The following are lower bounds on $g$ for graphs in Lemma 3.
+Apply every row whose conditions hold.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Condition & Lower bound\\
+\midrule
+$5\le q\le12$ & all $k$ & $q+3$\\
+$6\le q\le11$ & all $k$ & $q+5$\\
+$5\le q\le11$ & $k\le2$ & $2q$\\
+$6\le q\le11$ & $k\le3$ & $2q-1$\\
+$5\le q\le11$ & $k\le4$ & $2q-2$\\
+$9\le q\le11$ & $k\le5$ & $2q-4$\\
+$q=12$ & $k=1$ & $24$\\
+$q=12$ & $k\le3$ & $21$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Finite verification]
+For $5\le q\le11$, generate all simple graphs up to isomorphism
+of minimum degree two or more and at most $2q-1$ edges. For $q=12$
+generate those with minimum degree at least two through twenty
+edges, then those with minimum degree at least three and 21 to
+23 edges. This last restriction follows from Lemma 3. The lists
+from \texttt{geng}~\cite{nauty} have sizes
+\[
+ 10,\ 53,\ 374,\ 4\,017,\ 59\,849,\ 1\,159\,196,\ 27\,236\,356,
+\]
+and $38\,467\,114,\ 33\,454\,394$ at order twelve.
+
+For each graph the search supplies either a reduction in $G$ or
+the two matchings and two covering sets forbidden by Lemma 3.
+For the first two bounds only the former witness is allowed.
+Otherwise test the largest $k$ violating a bound. Its witness
+also works for all smaller $k$. The checker in
+\texttt{src/certificate.hpp} reads the original edge list and
+checks the matching edges, incidences, maximality of $J$, covers
+and sizes. It accepts a witness for each of the $100\,381\,363$
+graphs. See Section 9 for reproduction.
+\end{proof}
+\newpage
+\sect{5}{Internal pairs and a six-edge matching}
+Let $Q$ be the graph of pairs used in $L$, on its $s$ active
+points, with $e$ edges. Write $q_u$ for the degree of $u$ in
+$Q$, the order of its graph link, and $g_u$ for the number of
+edges of that link. Thus
+\[
+ \sum_u q_u=2e,\qquad \sum_u g_u=3|L|,\qquad q_u\ge5 .
+\]
+Put $t=\tau(L)$. We have $s\ge11$ by~\eqref{eq:link}. If $s\le12$,
+then $e\ge51$ by the cut argument in~\cite[Section 7]{nine}.
+That argument needs only minimum degree five and the fact that
+every bipartition leaves at least 21 internal edges of $Q$.
+Indeed all internal edges cover $L$. Taking a uniformly random
+balanced bipartition gives, more generally,
+\begin{equation}
+  t\le 25e/55\quad (s=11),\qquad
+  t\le 30e/66\quad (s=12).
+ \label{eq:cut}
+\end{equation}
+
+\heading{Lemma 5}
+If $s=13$ then $e\ge 2t+6$.
+
+\begin{proof}
+We first show that $Q$ contains six disjoint edges. Suppose a
+maximum matching has $a\le5$ edges. Write $I$ for the $b=13-2a\ge3$
+unmatched vertices. They are independent. Each matched edge receives
+at most $b$ edges from $I$. Indeed if both ends have neighbours
+in $I$, they must have just one common neighbour and no others,
+or we could replace the edge by two. This gives only two edges
+from $I$ in that case.
+
+Since every vertex has degree at least five, $5b\le ab$, forcing
+$a=5$ and equality throughout. Thus each matched edge has one end
+joined to all three vertices of $I$, the other to none. Call the
+five former ends $X$. The latter ends are independent as well.
+Otherwise, replace the two matching edges concerned by the edge
+between the latter ends and two edges to distinct vertices of $I$.
+This enlarges the matching. Consequently $X$ is a vertex cover.
+Every triple of $L$ must use at least two points in $X$, which
+would give $t\le\binom52=10$.
+
+Now separate the two ends of each of six disjoint edges in a cut,
+using independent fair orientations. Place the last point by a
+fair coin. Every other edge is internal with probability $1/2$.
+Hence $t\le(e-6)/2$.
+\end{proof}
+\newpage
+\sect{6}{The packing bound twenty}
+\heading{Lemma 6}
+For $11\le s\le12$, we have $|L|\ge68$. For $s=13$ we have
+$|L|\ge64$ if $p\le12$, and $|L|\ge53$ otherwise.
+\begin{proof}
+By Lemma 4, for $q_u\le11$ the loss $2q_u-g_u$ is at most
+zero if $p\le11$, and at most two if $p\le13$. For $p=12$
+it is at most one unless $q_u=5$.
+
+First let $s\le12$. If $p\le11$ then $3|L|\ge4e\ge204$.
+If $p=12$, \eqref{eq:cut} gives $e\ge55$. There are at most two
+vertices of degree five. Indeed for $s=11$ the graph is complete,
+and for $s=12$ three such vertices would require at least
+$3\cdot6-3=15$ missing edges. Thus $3|L|\ge220-14$.
+For $p\ge13$ we must have $s=12$ and $p\le14$. At $p=13$,
+$e\ge60$ and $3|L|\ge240-24$. At $p=14$ we have $e\ge64$,
+so every degree is at least nine and the loss is at most four.
+This gives $3|L|\ge256-48$.
+
+Now let $s=13$. If $p=10$ all losses are nonpositive and
+$3|L|\ge4e\ge192$ by Lemma 5. For $p=11,12$ the loss at degree
+twelve is at most three. If $e\ge58$, then $3|L|\ge232-39$.
+If $e\le57$ the at least 21 missing edges use at least seven
+vertices. Thus at most six vertices have degree twelve.
+For $p=11$ we have $e\ge52$ and if $e=52$, at least eight
+vertices meet a missing edge. Thus $3|L|\ge\min(208-15,212-18)$.
+For $p=12$ we have $e\ge56$ and $3|L|\ge224-26-6$.
+Finally if $p\ge13$ we have $e\ge60$ and $g_u\ge q_u+3$,
+giving $3|L|\ge120+39$.
+\end{proof}
+\heading{Proof of Theorem 2}
+Take $m=20$. At $n=12,13$ Lemma 6 gives $4|\F|\ge68n$.
+At $n=14$ we have $\sum_v t_v\le303$ by~\eqref{eq:bill}.
+Since $303-14\cdot21=9$, at most one point has $p_v\ge13$.
+Hence $4|\F|\ge13\cdot64+53=885$.
+
+The block systems in~\cite[Section 10]{nine} pack $51,65,91$
+four-sets on $12,13,14$ points respectively. Averaging over
+permutations gives $|\F|\le20\binom n4/B$ for a packing of size $B$.
+The resulting integer upper bounds $194,220,220$ contradict all
+three lower bounds.\hfill$\square$
+\newpage
+\sect{7}{Counting the missing triples}
+Let $H$ be a three-uniform hypergraph on $n$ vertices and let
+$\F$ be the family of vertex sets of its tetrahedra. Set
+$N=|\F|$, $m=\nu(\F)$. We need
+\begin{equation}
+ |H|-3m\le\ex_3(n),
+ \label{eq:goal}
+\end{equation}
+since a maximum packing of tetrahedra leaves $|H|-4m$ single
+edges. Deleting any face cover of $\F$ destroys all tetrahedra.
+Thus a violation requires $\tau(\F)>3m$. Theorem 2 gives $m\ge21$.
+By~\cite[Theorem 2]{links} we may take $12\le n\le14$.
+
+Split the vertices into three almost equal parts in cyclic order.
+Use triples meeting all parts and triples with two points in one
+part and one in the next. This classical Turán construction has
+no tetrahedron. A four-set with three in one part misses a triple,
+a $2+2$ split requires both orientations, and a $2+1+1$ split
+requires both destinations from the doubled part. The edge counts
+at $n=12,13,14$ are $136,174,220$. For the number $d$ of missing
+triples, a failure would therefore imply
+\[
+ d\le83-3m,\quad111-3m,\quad143-3m
+\]
+respectively. Averaging the block systems as in Section 6 gives
+$N\le10m$ at $n=12$ and $N\le11m$ at $n=13,14$.
+But $N\ge\binom n4-(n-3)d$. At twelve points this is at least
+$27m-252>10m$, and at thirteen it is at least $30m-395>11m$.
+
+\heading{Fourteen vertices}
+Write $a_i$ for the number of missing triples on the pair $i$.
+Let $Z$ count four-sets carrying exactly two or three missing
+triples. Inclusion and double counting give
+\begin{align*}
+ N &= 1001-11d+\tfrac12\left(\sum_i\binom{a_i}{2}+Z\right)\\
+   &= \tfrac{1729}{2}-8d+\tfrac12(E+Z),\qquad
+ E=\sum_i \frac{(a_i-2)(a_i-3)}2 .
+\end{align*}
+Indeed a four-set with $j>0$ missing triples requires a correction
+of $j-1$ after the first subtraction. This equals
+$(\binom j2+\mathbf1_{j\in\{2,3\}})/2$. Also $\sum_i a_i=3d$.
+Since $E\ge0$, for $m\ge22$ this gives
+$N\ge24m-\tfrac{559}{2}>11m$. At $m=21$ we must have $d=80$, as
+$d\le79$ gives $N>231$. Thus $E+Z\le13$.
+\newpage
+\sect{8}{The exceptional count on fourteen vertices}
+Call a triple of $H$ active if it occurs in a tetrahedron.
+Write $z$ for the number of inactive triples of $H$ and put
+\[
+  W=\sum_{i:a_i\le1}\tfrac12(a_i-2)(a_i-3),
+  \qquad X=\sum_i(a_i-3)_+ .
+\]
+An inactive triple has eleven blocked extensions, so its three
+pairs have total missing multiplicity at least eleven. It therefore
+uses at least two units in the sum of positive excesses $X$.
+Each pair with positive excess is in at most eight triples of $H$.
+Consequently $2z\le8X$.
+
+\heading{If $X>0$ then $Z\ge2$}
+Otherwise take a pair $ab$ and four distinct neighbours in the
+missing triples. Of the six four-sets $abxy$ obtained from the
+neighbours, all but possibly one are entirely missing, since
+each already has two missing triples. For a possible exception
+$abxy$ take a third neighbour $w$. The sets $axyw$ and $bxyw$
+each have at least two missing triples and cannot be exceptions. This
+forces $axy$ and $bxy$ missing as well. Now for any three
+neighbours $x,y,w$, at least one of $axyw,bxyw$ is not exceptional.
+It forces $xyw$ missing. All triples on the six points are missing,
+so all fifteen pairs contribute to $E$, a contradiction.
+Thus $X+W\le11$ if $X>0$, whereas $X=0$ gives $z=0$, $W\le13$.
+
+Every vertex is active. Indeed the missing triples at a vertex
+number at most $(13\cdot3+X)/2\le25$, and $z\le44$, whereas
+there are $78$ triples at each vertex. Apply Section 2 to $\F$
+using Theorem 2. At most five points have $p_v\ge12$, since
+$\sum_v t_v\le317$ and $317-14\cdot21=23$.
+
+For a pair $i=uv$, let $q_i$ count active triples on it and $g_i$
+count tetrahedra on it. If $q_i>0$, these are the order and size
+of the graph of Lemma 3 from either end. For $q_i\le10$ we have
+$g_i\ge2q_i$ unless both ends have $p_v\ge12$, when the loss
+is at most five by Lemma 4. For $q_i=11$ the analogous loss is
+at most six. Here $a_i\le1$, so $W$ pays for the extra unit.
+For $q_i=12$, $a_i=0$ contributes three to $W$, so $4W$ more
+than pays for the loss using $g_i\ge15$. Hence
+\[
+ 6N=\sum_i g_i\ge 6(284-z)-5\binom52-4W.
+\]
+If $X=0$ this gives $6N\ge1602$. Otherwise use $z\le4(11-W)$
+to get $6N\ge1390+20W$. Both exceed $6\cdot231=1386$.
+This proves Theorem 1.\hfill$\square$
+\newpage
+\sect{9}{Other ranks, comparison and verification}
+\heading{Corollary}
+In rank $r\ge3$, the Erdős–Sauer assertion holds if the family
+of simplices has packing number at most twenty.
+
+\begin{proof}
+For a family of $(r+1)$-sets of packing number at most twenty,
+the face cover bound $\tau\le r\nu$ follows by induction on rank,
+then on the number of points, from Theorem 2.
+At a point choose a maximum packing of $p$ members in the link.
+Use those members as faces. Lift a cover of the link by adding
+the point, costing at most $(r-1)p$ further faces. A packing of
+$q$ remaining members combines with the $p$ lifted members.
+The remaining family avoids the point and costs at most $rq$,
+giving at most $r(p+q)\le r\nu$ in total~\cite{dav}.
+Deleting the covering faces of the simplices gives the extremal
+bound just as in~\eqref{eq:goal}.
+\end{proof}
+Martini~\cite{mar} handles rank three on twelve vertices for
+packing numbers at least thirteen, which already combines with
+the fourteen-row result of~\cite{links} to cover that order.
+The count in Section 7 also treats this case directly.
+Theorem 1 concerns the decomposition question of Erdős and
+Sauer~\cite{er}. Its fourteen-point argument makes use of all
+the tetrahedra of the given hypergraph.
+
+\heading{Reproduction}
+From the repository root, run \texttt{python3 ci/graphs.py} for
+the graph search and witness checks with nauty and C++20. Run
+\texttt{python3 ci/counts.py} for the numerical implications,
+the block systems and the six-point argument. Javi Lopez directed
+the project and used OpenAI Codex extensively in the research,
+proof development, programming, testing and writing.
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{ex} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{links} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/paper.pdf}{Pair covers of triples and triple covers of four-sets}, 17 December 2026.
+\bibitem{eight} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/eight.pdf}{Packing eight triples and sixteen four-sets}, 17 December 2026.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}, 17 December 2026.
+\bibitem{mar} N. F. Martini. \href{https://github.com/rolottr/erdos-719/blob/4092e1a541667117914364fbff71f03997c936e4/README.md}{Erdős Problem 719. Lean 4 proofs in bounded ranges},
+version 2.5.0, 17 December 2026.
+\bibitem{nauty} B. D. McKay and A. Piperno. \href{https://pallini.di.uniroma1.it/}{nauty and Traces}. Graph generator \texttt{geng}.
+\end{thebibliography}
+\endgroup
+\end{document}

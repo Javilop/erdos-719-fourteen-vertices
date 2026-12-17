@@ -1,0 +1,11 @@
+shadow order 11 link floors by p {10: 68, 11: 68, 12: 70}
+shadow order 12 link floors by p {10: 68, 11: 68, 12: 69, 13: 72, 14: 70}
+shadow order 13 link floors by p {10: 64, 11: 65, 12: 66, 13: 58, 14: 60, 15: 62, 16: 64, 17: 65}
+blocks 12 51 lower incidence 816 upper 776
+blocks 13 65 lower incidence 884 upper 880
+blocks 14 91 lower incidence 885 upper 880
+rank three 12 construction 136 exceptions []
+rank three 13 construction 174 exceptions []
+rank three 14 construction 220 exceptions [(21, 80, 225, 231)]
+six-point test 65536
+six times the tetrahedron count 1390 > 1386
