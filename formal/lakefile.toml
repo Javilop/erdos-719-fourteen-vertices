@@ -1,0 +1,12 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+roots = ["AllBills", "Alternatives", "AroundTriple", "AtDark", "Audit", "Augment", "Back", "Base", "BestRows", "Bill", "Bisect", "Bridge", "Broad", "Buy", "Ceiling", "CheapCut", "ChoosePoint", "CodeTable", "Cones", "ConnectedRows", "Contacts", "Costly", "DarkBudget", "DarkEdges", "Decomposition", "DeletionTable", "Divisions", "DoubleCount", "Eighty", "Extension", "FiniteGraph", "FirstFail", "Fourteen", "Geometry", "Grow", "Levels", "Limits", "LinkFloors", "Locate", "LowerBill", "Menus", "Minimal", "Mixed", "Moments", "Moves", "Narrow", "Near", "Neighbors", "Net", "Nine", "Nineteen", "Nondiscount", "Numbers", "Obstruction", "OneMore", "Orbit", "OrderedLinks", "OrderedTransfer", "Packing", "Pairings", "Pin", "Pinned", "PinnedWeight", "Positions", "Projection", "Reachable", "Rename", "Repeated", "Rings", "RowCovers", "SQS", "Seed", "Selection", "Shadow", "Sixteen", "Squeeze", "Stable", "Statement", "Support", "Thirteen", "Threshold", "ThroughFourteen", "Tile", "Totals", "TransferTwenty", "Turan", "TuranData", "Twelve", "Twenty", "Twin", "TwoBooks", "TwoSides", "Volume", "WeakLinks", "Weights"]

@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Twenty-two tetrahedra on fourteen vertices},pdfauthor={Javi Lopez}}
+\linespread{1.11}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-fourteen-vertices}{\texttt{github.com/Javilop/erdos-719-fourteen-vertices}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\markref}[1]{\textbf{\color{sea}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing tetrahedra}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pt}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\contact}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\cc}{\operatorname{cov}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\mnu}{\operatorname{match}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ks}{K_4^{(3)}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Twenty-two tetrahedra on fourteen vertices\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+
+\heading{Theorem}
+Every family of at least $284$ distinct triples on fourteen vertices
+contains twenty-two tetrahedra with pairwise disjoint sets of faces.
+Here a tetrahedron consists of all four triples on a four-set.
+
+The proof fixes one block in a random Steiner quadruple system.
+This gives a local constraint at every tetrahedron in the complement.
+The theorem supplies a second proof of the exceptional case in the
+\href{https://github.com/Javilop/erdos-719-fourteen-vertices/blob/e8c5e3c935d3e6f4aad5a592795360a2fcf9c305/paper.pdf}{companion article}
+on the Erdős--Sauer decomposition problem. It has a standalone
+Lean proof that includes the design and all counts used below.
+
+\sect{1}{How much overlap is possible?}
+By deleting triples we may take the family to have size $284$.
+Let $D$ be its complement, of size $\binom{14}{3}-284=80$.
+Suppose that every packing of tetrahedra in the original family
+has at most $21$ members. For a four-set $X$, put
+\[
+  j_X=\bigl|\{T\in D:T\subset X\}\bigr|,\qquad
+  w_X=(j_X-1)_+,\qquad W=\sum_X w_X .
+\]
+Write $N$ for the number of four-sets with $j_X=0$ and $R$ for
+the number with $j_X=4$. Each missing triple occurs in eleven
+four-sets. Using $\mathbf{1}_{\{j=0\}}=1-j+(j-1)_+$ gives
+\[
+  N=\binom{14}{4}-11\cdot80+W=121+W .
+\]
+The $91$ blocks of a Steiner quadruple system on fourteen points
+cover every triple once. An explicit system appears in
+\href{https://github.com/Javilop/erdos-719-fourteen-vertices/blob/main/formal/SQS.lean}{\texttt{SQS.lean}}.
+Indeed the $4\cdot91=364$ faces are distinct. A uniformly relabelled copy contains an average of $91N/1001=N/11$
+blocks with $j_X=0$. They form a packing. Thus $N\le231$ and $W\le110$.
+
+For a pair $i$ let $a_i$ be the number of members of $D$ containing it.
+Put $e(a)=(a-2)(a-3)/2$ and $E=\sum_i e(a_i)$, a nonnegative integer.
+Since $\sum_i a_i=240$ and two triples meeting in a pair have
+a unique four-set as their union,
+\[
+  \sum_X\binom{j_X}{2}=\sum_i\binom{a_i}{2}
+    =2\cdot240-3\cdot91+E=207+E .
+\]
+\newpage
+
+\sect{2}{Conditioning on a missing tetrahedron}
+For $0\le j\le4$ the two elementary bounds
+\[
+  \binom j2\le2(j-1)_+,\qquad
+  2\binom j2\le3(j-1)_++3\cdot\mathbf{1}_{\{j=4\}}
+\]
+give $104\le W\le110$, $E\le13$ and
+\begin{equation}
+  3R\ge84+2E . \label{eq:R}
+\end{equation}
+In particular all $a_i$ are at most seven, since $e(8)=15$ and
+$e$ increases thereafter.
+
+Fix any $B$ with $j_B=4$. Map a specified block of the system to
+$B$ by a uniformly chosen bijection subject to that constraint.
+For each $k\le2$ all four-sets $X$ with $|X\cap B|=k$ have
+the same probability of appearing. The counts are
+\[
+\begin{array}{c|rrr}
+k&0&1&2\\ \hline
+\text{four-sets}&210&480&270\\
+\text{blocks}&20&40&30
+\end{array}
+\]
+Indeed each pair of $B$ occurs in six blocks, of which five meet
+$B$ only in that pair. Each point of $B$ occurs in
+$\binom{13}{2}/3=26$ blocks. Counting incidences with $B$ gives
+$4\cdot26-4-2\cdot30=40$ blocks meeting it once. There are
+$91-1-30-40=20$ disjoint blocks. Thus each of the indicated
+four-sets appears with probability at least $1/12$.
+
+In any copy of the system $\sum j_X=80$ over its blocks.
+At least $91-21=70$ blocks have $j_X>0$. Hence their total
+weight is at most ten, of which $B$ uses three. No other block
+can meet $B$ in a triple. Taking expectations gives
+\begin{equation}
+ \sum_{|X\cap B|\le2} w_X\le12(10-3)=84 . \label{eq:off}
+\end{equation}
+
+For $T\subset B$ of size three, each $X\supset T$ has weight
+equal to its number of missing triples other than $T$.
+Summing this weight over all $X\supset T$ gives
+$\sum_{i\subset T,\ |i|=2}(a_i-1)$. Now omit $X=B$, subtracting
+three. Summing over the four choices of $T$, each pair in $B$
+occurs twice, so
+\[
+  \sum_{|X\cap B|=3} w_X
+    =2\sum_{i\subset B,\ |i|=2} a_i-24 .
+\]
+\newpage
+
+\sect{3}{A contradiction from the six pair degrees}
+Combining the last identity with \eqref{eq:off} and $w_B=3$ gives
+\[
+  104\le W\le84+3+2\sum_{i\subset B,\ |i|=2}a_i-24 .
+\]
+The six pair degrees sum to at least twenty-one. It follows that
+every $B$ with $j_B=4$ satisfies
+\[
+  \sum_{i\subset B,\ |i|=2}(a_i-3)_+\ge3 .
+\]
+A fixed pair $i$ lies in at most $\binom{a_i}{2}$ such four-sets,
+since each specifies two distinct triples in $D$ containing $i$.
+For integers $0\le a\le7$,
+\[
+  5(a-3)_+\binom{a}{2}\le42e(a).
+\]
+For $a\le3$ the left side vanishes. For $4\le a\le7$ the inequality
+reduces to $5a(a-1)\le42(a-2)$.
+We sum over all $R$ four-sets and then over pairs to obtain
+\[
+  15R\le5\sum_i(a_i-3)_+\binom{a_i}{2}\le42E .
+\]
+By \eqref{eq:R} this implies $420+10E\le42E$, whereas
+$32E\le416$. This contradiction proves the theorem.\hfill$\square$
+
+\sect{4}{Scope of the formal proof}
+The Lean declaration \texttt{Sauer.Links.twenty\_two\_packed}
+produces a packing of size at least twenty-two. The proof uses
+a list of $91$ four-sets checked for distinct faces by the kernel.
+The conditioned average is a double count over permutations
+mapping one specified block to $B$.
+
+The rank-three decomposition bound for $12\le n\le14$ and packing
+number at least twenty-one is also proved without external hypotheses.
+The complete range through fourteen in the companion article
+uses four finite inputs in the small-packing case. Its Lean
+statement exposes those inputs explicitly.
+
+\heading{Materials}
+The repository contains both articles, the Lean sources, the
+finite checks and instructions for reproducing the proofs.\par
+\repo
+
+\heading{Acknowledgement}
+I used OpenAI Codex extensively in developing the proof,
+formalizing it and preparing the text.
+\end{document}
